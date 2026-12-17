@@ -64,6 +64,10 @@ unmodified client, so your scores submit as usual.
 
 Closing the settings window closes everything GhostBoard opened.
 
+> **“Windows protected your PC”:** GhostBoard isn't code-signed, so Windows may warn you the first time you open it.
+> Click **More info**, then **Run anyway**. With the portable version you can avoid it: before extracting the zip,
+> right-click it → **Properties** → check **Unblock**.
+
 ### Racing the map's top players
 
 Turn on **Compete with the beatmap's top scores** (in **Online ranking**). It needs a free osu! API key, which takes a
