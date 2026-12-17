@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>GhostBoard</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div id="marcador"></div>
+  <!-- El mismo marcador con el estilo de osu! stable (se usa al jugar stable). -->
+  <div id="marcador-stable"></div>
+  <div id="estado"></div>
+
+  <!-- Tintes del estilo de stable: multiplican el color de la imagen (como stable), sin tocar su
+       transparencia. Combo: blanco → cian (0.6, 0.98, 1). Fondo: (31, 115, 153) para los demás y
+       0.9 de gris para ti. -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <filter id="tinte-combo-stable" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.6 0 0 0 0  0 0.98 0 0 0  0 0 1 0 0  0 0 0 1 0" />
+    </filter>
+    <filter id="tinte-fondo-stable" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.1216 0 0 0 0  0 0.451 0 0 0  0 0 0.6 0 0  0 0 0 1 0" />
+    </filter>
+    <filter id="tinte-fondo-stable-tu" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.9 0 0 0 0  0 0.9 0 0 0  0 0 0.9 0 0  0 0 0 1 0" />
+    </filter>
+  </svg>
+
+  <script src="config.js"></script>
+  <script src="js/textos.js"></script>
+  <script src="js/fantasmas.js"></script>
+  <script src="js/conexiones.js"></script>
+  <script src="js/posicion.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/marcador.js"></script>
+  <script src="js/marcador-stable.js"></script>
+  <script src="js/principal.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>HUD de teclas · osu_mod</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <!-- El "escenario" mide siempre 1920×1080 y se agranda/achica para llenar la ventana. -->
+  <div id="escenario">
+    <div id="lluvia" class="widget"><canvas></canvas></div>
+    <div id="kps" class="widget">
+      <div class="fila"></div>
+      <div class="caja-grafica"><canvas></canvas></div>
+    </div>
+    <div id="estado"></div>
+  </div>
+
+  <!-- Orden importa: primero la configuración, al final el que arranca todo. -->
+  <script src="config.js"></script>
+  <script src="js/utilidades.js"></script>
+  <script src="js/estadisticas.js"></script>
+  <script src="js/traductor.js"></script>
+  <script src="js/fuente-tosu.js"></script>
+  <script src="js/fuente-demo.js"></script>
+  <script src="js/lluvia.js"></script>
+  <script src="js/panel-kps.js"></script>
+  <script src="js/principal.js"></script>
+</body>
+</html>

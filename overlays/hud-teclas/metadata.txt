@@ -1,0 +1,8 @@
+Usecase: obs-overlay, ingame
+Name: hud-teclas (osu_mod)
+Version: 0.1
+Author: Shirtep
+CompatibleWith: tosu
+Resolution: 1920x1080
+authorLinks:
+Notes: Lluvia de teclas y panel de KPS con gráfica. Se configura en config.js. Prueba sin jugar con ?fuente=demo

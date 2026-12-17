@@ -1,0 +1,38 @@
+# --- Datos y copias del usuario (nunca al repositorio) ---
+# Partidas grabadas, replays bajados del top, grabaciones del espía.
+datos/
+# osu! stable copiado, canciones, replays y configuración del usuario para la laptop.
+windows/
+# Clon de ppy/osu para leer su código (tiene su propio repositorio).
+referencias/
+
+# --- Documentos con datos personales (dirección de la PC, cuentas, nombres anteriores en osu!) ---
+# Fuera de git hasta que el usuario decida si se limpian y se publican (2026-12-16).
+CLAUDE.md
+docs/progreso.md
+# Notas de trabajo que no hacen falta para usar ni compilar el programa (el usuario: "solo subir lo
+# esencial", 2026-12-17): investigación, borradores del logo y un lector de referencia de stable.
+docs/investigacion.md
+docs/logo/
+herramientas/stable/
+
+# --- Compilados y temporales ---
+# El instalador y el zip traídos de la laptop para subirlos a una versión de GitHub.
+publicar/
+bin/
+obj/
+__pycache__/
+*.pyc
+node_modules/
+# Carpeta del lazer sin ventana, si el importador se corre desde aquí.
+headless/
+
+# --- Secretos (por si alguna vez quedan en la carpeta del proyecto) ---
+credenciales.json
+ajustes.json
+*.env
+
+# --- Archivos de los sistemas ---
+.DS_Store
+Thumbs.db
+desktop.ini

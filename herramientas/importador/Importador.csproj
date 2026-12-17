@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Importador de replays para el marcador fantasma.
+    Lee tus puntajes locales de lazer (de una COPIA de su base de datos),
+    simula cada replay con las reglas de lazer y guarda la curva
+    de puntaje como fantasma en datos/partidas/.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Si la computadora no tiene .NET 10 pero sí uno más nuevo, usar ese. Pasó en Linux el
+         2026-12-16: el sistema cambió .NET 10 por el 11 y el importador dejó de arrancar.
+         Con .NET 10 instalado (Windows de desarrollo) no cambia nada, y el paquete de Windows
+         lleva su propio .NET (autocontenido), donde esto no se usa. -->
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Importador</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Las librerías de lazer publicadas por ppy (incluyen osu.Game). -->
+    <PackageReference Include="ppy.osu.Game.Rulesets.Mania" Version="2026.1204.0" />
+    <!-- Los otros modos: osu! estándar (y los mapas de osu! jugados en otro modo), taiko y catch. -->
+    <PackageReference Include="ppy.osu.Game.Rulesets.Osu" Version="2026.1204.0" />
+    <PackageReference Include="ppy.osu.Game.Rulesets.Taiko" Version="2026.1204.0" />
+    <PackageReference Include="ppy.osu.Game.Rulesets.Catch" Version="2026.1204.0" />
+  </ItemGroup>
+
+</Project>

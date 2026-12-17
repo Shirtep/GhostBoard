@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GhostBoard</title>
+  <link rel="icon" href="icono.svg">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <!--
+    Configuración de GhostBoard (el marcador fantasma). La sirve el grabador (servicios/grabador.mjs):
+      http://127.0.0.1:24051/configuracion/
+    Arriba, un resumen (¿está todo listo?); debajo, las opciones en cuatro páginas (pestañas):
+    General, En el juego, Stream y Avanzado (pedido del usuario, 2026-12-14: no perderse).
+    Dentro del programa de Windows (ventana-windows/) aparecen además las opciones de sus
+    ventanas (encima del juego, ventana para stream) y los botones que necesitan al programa.
+    Los ajustes se guardan en el archivo de cada computadora (servicios/ajustes.mjs).
+    Los textos con data-t se traducen (servicios/textos.json).
+  -->
+  <header>
+    <label id="caja-idioma" title="Language">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      <select id="idioma" aria-label="Language"></select>
+    </label>
+    <a id="donar" class="boton" target="_blank" rel="noopener" hidden><span aria-hidden="true">♥</span> <span data-t>Donar</span></a>
+    <h1>GhostBoard <span id="version"></span></h1>
+    <p class="lema" data-t>Compite en vivo contra tus partidas anteriores y las de otros jugadores.</p>
+    <p id="aviso-navegador" data-t hidden>
+      Abierta en un navegador: las opciones de las ventanas del programa (encima del juego,
+      ventana para stream) solo aparecen dentro del programa.
+    </p>
+  </header>
+  <p id="aviso-programa" hidden></p>
+  <main>
+    <!-- Hay una versión nueva (servicios/actualizacion.mjs) -->
+    <div id="aviso-version" role="status" hidden>
+      <div class="textos">
+        <div id="aviso-version-titulo"></div>
+        <div id="aviso-version-detalle"></div>
+      </div>
+      <div class="controles">
+        <a id="version-descargar" class="boton principal" target="_blank" rel="noopener" data-t>Descargar</a>
+        <button id="version-luego" data-t>Más tarde</button>
+        <button id="version-saltar" data-t>Saltar esta versión</button>
+        <button id="version-nunca" data-t>No volver a avisar</button>
+      </div>
+    </div>
+    <div id="resumen" class="espera" role="status">
+      <span class="punto" aria-hidden="true"></span>
+      <div class="textos">
+        <div id="resumen-titulo" data-t>Conectando…</div>
+        <div id="resumen-detalle"></div>
+      </div>
+      <div class="controles">
+        <button id="boton-tosu" hidden></button>
+        <span id="aspecto-demo" class="juntos" hidden>
+          <button data-como="stable">osu! stable</button><button data-como="lazer">osu!lazer</button>
+        </span>
+        <button id="boton-demo" data-t hidden>Ver un ejemplo</button>
+      </div>
+    </div>
+    <nav id="pestanas" role="tablist" aria-label="Páginas de la configuración">
+      <button role="tab" data-pagina="general" data-t>General</button>
+      <button role="tab" data-pagina="juego" data-t>En el juego</button>
+      <button role="tab" data-pagina="stream" data-t>Stream</button>
+      <button role="tab" data-pagina="avanzado" data-t>Avanzado</button>
+    </nav>
+    <div id="pagina-general" class="pagina" role="tabpanel"></div>
+    <div id="pagina-juego" class="pagina" role="tabpanel" hidden></div>
+    <div id="pagina-stream" class="pagina" role="tabpanel" hidden></div>
+    <div id="pagina-avanzado" class="pagina" role="tabpanel" hidden></div>
+  </main>
+  <p id="sin-grabador" data-t hidden>El grabador no responde: los cambios no se guardan. ¿Está abierto?</p>
+  <!-- T() y, del grabador, los textos en el idioma elegido -->
+  <script src="/marcador-fantasma/js/textos.js"></script>
+  <script src="/textos.js"></script>
+  <script src="configuracion.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Usecase: obs-overlay, ingame
+Name: marcador-fantasma (osu_mod)
+Version: 0.1
+Author: Shirtep
+CompatibleWith: tosu
+Resolution: 1920x1080
+authorLinks:
+Notes: Marcador estilo multijugador contra tus partidas anteriores del mismo mapa. Necesita el grabador (servicios/grabador.mjs). Prueba sin jugar con ?fuente=demo

@@ -1,0 +1,100 @@
+/* Fondo transparente: OBS (y la ventana encima del juego) solo muestran los widgets. */
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+#escenario {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  font-family: "Roboto Condensed", "Arial Narrow", "DejaVu Sans Condensed", "Liberation Sans Narrow", sans-serif;
+  color: var(--texto);
+}
+
+.widget {
+  position: absolute;
+  transform-origin: 0 0;
+}
+
+.widget canvas {
+  display: block;
+}
+
+/* ---------- Panel de KPS ---------- */
+
+#kps .fila {
+  display: flex;
+  gap: 6px;
+}
+
+#kps .caja {
+  flex: 1;
+  height: calc(var(--caja) * 1.25);
+  box-sizing: border-box;
+  border: 3px solid var(--borde);
+  border-radius: 4px;
+  background: var(--fondo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background-color 60ms;
+}
+
+#kps .caja.presionada {
+  background: var(--tecla-presionada);
+}
+
+#kps .caja.separada {
+  margin-left: calc(var(--caja) * 0.35);
+}
+
+#kps .etiqueta {
+  font-weight: 700;
+  font-size: calc(var(--caja) * 0.36);
+}
+
+#kps .caja.tecla .etiqueta {
+  font-size: calc(var(--caja) * 0.5);
+}
+
+#kps .valor {
+  margin-top: calc(var(--caja) * 0.1);
+  font-size: calc(var(--caja) * 0.3);
+}
+
+#kps .valor.chico {
+  font-size: calc(var(--caja) * 0.22);
+}
+
+#kps .caja-grafica {
+  margin-top: 8px;
+  box-sizing: border-box;
+  border: 3px solid var(--borde);
+  border-radius: 4px;
+  background: var(--fondo);
+}
+
+/* ---------- Estado de la conexión (solo visible con ?debug=1) ---------- */
+
+#estado {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 4px 8px;
+  font: 14px monospace;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  display: none;
+}
+
+body.debug #estado {
+  display: block;
+}

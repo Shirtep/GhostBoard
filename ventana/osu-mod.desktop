@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=GhostBoard
+GenericName=Marcador fantasma para osu!
+Comment=Compite en vivo contra tus partidas anteriores y las de otros jugadores (osu!)
+Exec="@CARPETA@/ventana/osu-mod.py"
+Icon=@CARPETA@/servicios/configuracion/icono.svg
+Terminal=false
+Categories=Game;
+StartupWMClass=local.osu_mod.marcador

@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    GhostBoard, el marcador fantasma, para Windows (el equivalente de ventana/ en Linux).
+    Ventana de configuración, capa encima del juego y ventana para stream; abre tosu y el
+    grabador y los cierra al salir. Compilar con compilar.cmd (ver LEEME.md).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>osu-mod</AssemblyName>
+    <RootNamespace>OsuMod</RootNamespace>
+    <SatelliteResourceLanguages>es</SatelliteResourceLanguages>
+    <!-- Lo que muestra Windows (Administrador de tareas, propiedades del .exe). Icono: herramientas/icono.mjs -->
+    <AssemblyTitle>GhostBoard</AssemblyTitle>
+    <Product>GhostBoard</Product>
+    <Company>GhostBoard</Company>
+    <Version Condition="Exists('..\version.txt')">$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\..\version.txt').Trim())</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ApplicationIcon>icono.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Muestra las páginas (configuración y marcador) con el Edge que trae Windows. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Los textos en otros idiomas (la misma tabla de las páginas): ver Textos.cs. -->
+    <EmbeddedResource Include="..\servicios\textos.json" LogicalName="textos.json" />
+    <EmbeddedResource Include="icono.ico" LogicalName="icono.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- La carpeta del proyecto (servicios/, overlays/, datos/): compilado en otra carpeta, el
+         programa la encuentra por aquí. No en la versión empaquetada (-p:Empaquetado=true): esa
+         lleva todo en su carpeta. -->
+    <AssemblyMetadata Include="CarpetaProyecto" Condition="'$(Empaquetado)' != 'true'" Value="$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..'))" />
+  </ItemGroup>
+
+</Project>

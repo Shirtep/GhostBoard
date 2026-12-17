@@ -1,0 +1,556 @@
+/* Medidas en "unidades de lazer" (las de DrawableGameplayLeaderboardScore.cs). Cada medida
+   se multiplica por --u (píxeles por unidad, ver js/posicion.js). Se dibuja todo a su
+   tamaño real, sin agrandar con transform: scale(), para que el navegador no baje la
+   calidad durante las animaciones. */
+
+/* Figtree (licencia libre OFL, ver fuentes/OFL.txt): la más parecida a Torus, la fuente de
+   lazer, que no se puede repartir (requiere licencia comercial). Comparadas el 2026-11-30. */
+@font-face {
+  font-family: "Figtree";
+  src: url("fuentes/Figtree.ttf") format("truetype");
+  font-weight: 300 900;
+}
+
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+#marcador {
+  --u: 1px;
+  /* Torus tiene las mayúsculas más bajas que Figtree: a igual tamaño nominal, Figtree se
+     ve ~27 % más grande. Con 0.79 miden lo mismo (H de Torus: 0.55 em; de Figtree: 0.70 em). */
+  --letra: 0.79;
+  position: absolute;
+  font-family: "Figtree", "DejaVu Sans", sans-serif;
+  letter-spacing: 0.02em; /* Figtree es ~4 % más angosta que Torus */
+  color: #fff;
+  /* Aparecer y desaparecer con un fundido. */
+  transition: opacity 300ms ease-out;
+}
+
+#marcador.oculto {
+  opacity: 0;
+}
+
+/* En modo "como lazer" la caja tiene el tamaño del marcador de lazer y recorta lo que sobra. */
+#marcador.recortada {
+  overflow: hidden;
+}
+
+.lista {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 450ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ---------- Una entrada del marcador ---------- */
+
+.entrada {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: calc(38 * var(--u));
+  /* Deslizarse a su nuevo lugar cuando cambia el orden (como lazer: 450 ms, OutQuint). */
+  transition: transform 450ms cubic-bezier(0.23, 1, 0.32, 1), opacity 300ms;
+}
+
+.entrada.nueva {
+  opacity: 0;
+}
+
+/* El panel inclinado. Los que no son "#1" ni "tú" van 20 unidades más a la derecha. */
+.panel {
+  position: absolute;
+  top: 0;
+  left: calc(20 * var(--u));
+  height: calc(38 * var(--u));
+  display: flex;
+  border-radius: calc(10 * var(--u));
+  overflow: hidden;
+  transform: skewX(-11.31deg); /* inclinación de lazer: 0.2 */
+  transition: left 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* El borde va dibujado encima de las capas (pero debajo del avatar). */
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: calc(2 * var(--u)) solid var(--borde);
+  border-radius: calc(10 * var(--u));
+  pointer-events: none;
+}
+
+.entrada.ancha .panel {
+  left: 0;
+}
+
+/* Capa izquierda: la posición (#1, #2…). Como en lazer, el número va centrado en las
+   57 unidades de la derecha (menos 15.2 de margen), también cuando la capa se ensancha. */
+.izquierda {
+  flex: none;
+  width: calc(57 * var(--u));
+  background: var(--fondo-izquierda);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  transition: width 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.entrada.ancha .izquierda {
+  width: calc(77 * var(--u));
+}
+
+.lugar {
+  flex: none;
+  width: calc(41.8 * var(--u));
+  margin-right: calc(15.2 * var(--u));
+  text-align: center;
+  transform: skewX(11.31deg); /* el texto va derecho */
+}
+
+/* ---------- Textos (tamaños de lazer: Caption1 14, Caption2 12, Body 16) ----------
+   Cada texto ocupa una línea del alto de su tamaño, como en lazer, y se baja un poco
+   para que la línea base caiga donde la pone Torus (84 % del alto de la línea). */
+
+.t14,
+.t12,
+.t16 {
+  white-space: nowrap;
+  position: relative;
+}
+
+.t14 {
+  font-size: calc(14 * var(--letra) * var(--u));
+  line-height: calc(14 * var(--u));
+  top: calc(14 * 0.0635 * var(--u));
+  font-weight: 600;
+}
+
+.t12 {
+  font-size: calc(12 * var(--letra) * var(--u));
+  line-height: calc(12 * var(--u));
+  top: calc(12 * 0.0635 * var(--u));
+  font-weight: 600;
+}
+
+.t16 {
+  font-size: calc(16 * var(--letra) * var(--u));
+  line-height: calc(16 * var(--u));
+  top: calc(16 * 0.0635 * var(--u));
+  font-weight: 400;
+}
+
+/* El avatar, montado entre las dos capas. */
+.avatar {
+  flex: none;
+  position: relative;
+  z-index: 2;
+  width: calc(38 * var(--u));
+  height: calc(38 * var(--u));
+  margin-left: calc(-19 * var(--u));
+  padding: calc(1.3 * var(--u));
+  box-sizing: border-box;
+}
+
+.avatar .marco {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(10 * var(--u));
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: skewX(11.31deg) scale(1.1);
+}
+
+/* Capa derecha: nombre, precisión, puntaje y combo. Contraída, solo asoma detrás del
+   avatar (lazer: 19 unidades) y los textos se apagan. */
+.derecha {
+  flex: none;
+  width: calc(var(--ancho-derecha) * var(--u));
+  margin-left: calc(-19 * var(--u));
+  background: var(--fondo-derecha);
+  overflow: hidden;
+  transition: width 500ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.contraida .derecha {
+  width: calc(19 * var(--u));
+}
+
+/* Margen de lazer: 23 a la izquierda, 20 a la derecha, 5 arriba y abajo. La primera fila
+   (nombre y precisión) va arriba; la segunda (puntaje y combo), abajo. */
+.textos {
+  position: relative;
+  width: calc(var(--ancho-derecha) * var(--u));
+  height: 100%;
+  padding: calc(5 * var(--u)) calc(20 * var(--u)) calc(5 * var(--u)) calc(23 * var(--u));
+  box-sizing: border-box;
+  transform: skewX(11.31deg); /* los textos van derechos */
+  transition: opacity 500ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.contraida .textos {
+  opacity: 0;
+  transition-duration: 200ms;
+}
+
+.fila {
+  position: absolute;
+  left: calc(23 * var(--u));
+  right: calc(20 * var(--u));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.fila.arriba {
+  top: calc(5 * var(--u));
+  height: calc(14 * var(--u));
+}
+
+.fila.abajo {
+  bottom: calc(5 * var(--u));
+  height: calc(16 * var(--u));
+}
+
+.nombre,
+.puntaje {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.precision,
+.combo {
+  flex: none;
+}
+
+.sin-precision .precision,
+.sin-precision .combo,
+.sin-textos .nombre,
+.sin-textos .puntaje {
+  display: none;
+}
+
+/* Ventana para stream con fondo verde o negro: base oscura opaca bajo los paneles. */
+.fondo-solido .izquierda,
+.fondo-solido .derecha,
+.fondo-solido .avatar .marco {
+  background-color: #14181b;
+}
+
+/* Lo mismo con el estilo de stable: sus barras son semitransparentes y sobre el verde quedaban
+   verdosas (el chroma key las recortaba mal; pasó el 2026-12-03). Base casi negra bajo la barra, del
+   color que tiene sobre un fondo oscuro, y las entradas visibles opacas (marcador-stable.js). */
+.fondo-solido .entrada-stable::before {
+  content: "";
+  position: absolute;
+  inset: calc(4.5 * var(--u)) 0 0 0;
+  background: #0b0e10;
+}
+
+/* ---------- Estado (solo con ?debug=1) ---------- */
+
+#estado {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 4px 8px;
+  font: 14px monospace;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+}
+
+body.debug #estado {
+  display: block;
+}
+
+/* ---------- Mods (solo con "ajustado a tus mods") ----------
+   Como ModSwitchTiny de lazer: una pastilla de 73 × 30 con la sigla en letra casi negra
+   (10 % del color) sobre el color del tipo de mod (OsuColour.ForModType). La velocidad, si no
+   es la de fábrica, va en una extensión a la derecha: el color oscurecido (÷ 3.4) y el texto
+   aclarado (× 1.2). Aquí miden 10 de alto (lazer: 30).
+   Apiladas, como lazer contrae sus íconos de mods: cada una tapa a la anterior y deja ver
+   --paso unidades de ella (marcador.js lo achica si son muchas). En un lugar fijo a la
+   izquierda del combo: el puntaje, al crecer, no las mueve (caben 1.000.000 y 9999x). */
+
+.mods {
+  position: absolute;
+  right: calc(31 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+}
+
+.mod + .mod {
+  margin-left: calc((var(--paso, 9) - 24.3) * var(--u));
+}
+
+.mod + .mod .sigla {
+  box-shadow: calc(-1.5 * var(--u)) 0 calc(2 * var(--u)) rgba(0, 0, 0, 0.55);
+}
+
+.mod {
+  --color: #8c66ff;
+  --oscuro: #291e4b;
+  --claro: #a87aff;
+  display: flex;
+  height: calc(10 * var(--u));
+}
+
+.mod.reduccion { --color: #b2ff66; --oscuro: #344b1e; --claro: #d5ff7a; }
+.mod.conversion { --color: #8c66ff; --oscuro: #291e4b; --claro: #a87aff; }
+.mod.diversion { --color: #ff66ab; --oscuro: #4b1e32; --claro: #ff7acd; }
+.mod.aumento { --color: #ff6666; --oscuro: #4b1e1e; --claro: #ff7a7a; }
+.mod.automatico { --color: #66ccff; --oscuro: #1e3c4b; --claro: #7af4ff; }
+.mod.sistema { --color: #ffcc22; --oscuro: #4b3c0a; --claro: #fff428; }
+.mod.ninguno { --color: #9a9a9a; }
+
+.mod .sigla {
+  order: 1;
+  position: relative;
+  z-index: 1;
+  width: calc(24.3 * var(--u));
+  border-radius: calc(5 * var(--u));
+  background: var(--color);
+  color: color-mix(in srgb, var(--color) 10%, black);
+  font-size: calc(8 * var(--u));
+  font-weight: 900;
+  line-height: calc(10 * var(--u));
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.mod .extra {
+  order: 2;
+  margin-left: calc(-10 * var(--u));
+  padding: 0 calc(4 * var(--u)) 0 calc(13 * var(--u));
+  border-radius: calc(5 * var(--u));
+  background: var(--oscuro);
+  color: var(--claro);
+  font-size: calc(8 * var(--u));
+  font-weight: 700;
+  line-height: calc(10 * var(--u));
+}
+
+/* ---------- Vista previa (para colocarlo en OBS): marco punteado de la caja ---------- */
+#marco-vista-previa {
+  position: absolute;
+  box-sizing: border-box;
+  /* Blanco con contorno negro: se ve sobre fondos claros y oscuros. */
+  border: 2px dashed rgba(255, 255, 255, 0.9);
+  outline: 2px solid rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+/* La etiqueta, debajo del recuadro (arriba no hay lugar: el marcador va pegado al borde). */
+#marco-vista-previa span {
+  position: absolute;
+  top: 100%;
+  left: -2px;
+  margin-top: 3px;
+  padding: 1px 6px;
+  font: 600 12px / 1.4 "Figtree", "DejaVu Sans", sans-serif;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.65);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* Vista previa en la fuente de navegador: el borde de la fuente y su tamaño. */
+#borde-pagina {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  border: 3px dashed rgba(255, 210, 60, 0.9);
+  pointer-events: none;
+}
+
+/* La etiqueta, abajo: arriba tapaba la primera entrada (el marcador va pegado arriba). */
+#borde-pagina span {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  font: 600 22px / 1.3 "Figtree", "DejaVu Sans", sans-serif;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* ---------- Marcador con el estilo de osu! stable (js/marcador-stable.js) ----------
+   Medidas en "unidades de stable" (pantalla de 768 de alto), por var(--u). Cada entrada se coloca
+   con translateY en su centro; aquí, su caja va de −32.2 a +32.2 (64.4 de alto). */
+#marcador-stable {
+  --u: 1px;
+  position: absolute;
+  font-family: "Figtree", "DejaVu Sans", sans-serif;
+  color: #fff;
+  transition: opacity 300ms ease-out;
+}
+
+#marcador-stable.oculto {
+  opacity: 0;
+}
+
+.entrada-stable {
+  position: absolute;
+  left: 0;
+  top: calc(-32.2 * var(--u));
+  width: calc(143.1 * var(--u));
+  height: calc(64.4 * var(--u));
+  /* Como stable: se mueven en 600 ms (OutQuad) y se aclaran u oscurecen en 600 ms. */
+  transition: transform 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 600ms linear;
+}
+
+.entrada-stable.sin-animar {
+  transition: none;
+}
+
+/* El fondo: el menu-button-background del skin (su parte derecha), teñido de azul (31, 115, 153)
+   o gris claro si eres tú, al 60 %. Sin imagen en el skin: un dibujo parecido. */
+/* Sin imagen en el skin (p. ej. "Default"): stable usa la suya, que no tenemos. Imitación: gris
+   oscuro semitransparente con una línea clara a 5 del borde (como la textura de YUGEN: línea en
+   16/206), teñida igual que la del skin. Medido en las capturas del usuario (2026-12-01, Default,
+   fondo negro 3,3,3): barras de 2,7,9 y la tuya de 10,11,12. */
+.fondo-stable {
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+  background: linear-gradient(to bottom,
+    transparent calc(4.5 * var(--u)), rgba(200, 200, 200, 0.9) calc(4.5 * var(--u)),
+    rgba(200, 200, 200, 0.9) calc(5.5 * var(--u)), rgba(75, 75, 75, 0.55) calc(5.5 * var(--u)),
+    rgba(60, 60, 60, 0.5) 85%, transparent);
+  filter: url(#tinte-fondo-stable);
+}
+
+.entrada-stable.tu .fondo-stable {
+  filter: url(#tinte-fondo-stable-tu);
+}
+
+/* Con la imagen del skin: stable MULTIPLICA su color por el tinte (y respeta su transparencia).
+   Los filtros (index.html) lo hacen exacto; con una mezcla de CSS el fondo salía más claro. */
+.con-fondo-del-skin .fondo-stable {
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--fondo-skin) right center / calc(436.9 * var(--u)) calc(64.4 * var(--u)) no-repeat;
+  filter: url(#tinte-fondo-stable);
+}
+
+.con-fondo-del-skin .entrada-stable.tu .fondo-stable {
+  filter: url(#tinte-fondo-stable-tu);
+}
+
+.nombre-stable,
+.puntaje-stable,
+.combo-stable,
+.puesto-stable {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* El nombre: arriba a la izquierda, blanco con sombra, cortado con "…" si no cabe. Medido en
+   stable (2026-12-01, capturas de osu! y de taiko a 768 de alto): las mayúsculas empiezan 7 debajo
+   de la línea de arriba de la entrada y la línea base queda 20 debajo; regular. */
+.nombre-stable {
+  display: block;
+  left: calc(3 * var(--u));
+  top: calc(9 * var(--u));
+  max-width: calc(135 * var(--u));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* 19 como en danser: mayúsculas de ~13 (en la captura de osu!, "RuHo" 13.75) */
+  font-size: calc(19 * var(--u));
+  font-weight: 400;
+  text-shadow: calc(0.5 * var(--u)) calc(0.5 * var(--u)) 0 rgba(26, 26, 26, 0.8);
+}
+
+/* Puntaje (izquierda) y combo (derecha, en cian), abajo, a 14 de alto. */
+.puntaje-stable,
+.combo-stable {
+  top: calc(41 * var(--u));
+  height: calc(14 * var(--u));
+  font-size: calc(19 * var(--u));
+  font-weight: 700;
+}
+
+.puntaje-stable {
+  left: calc(3.2 * var(--u));
+}
+
+.combo-stable {
+  right: calc(11.1 * var(--u));
+  color: rgb(153, 250, 255);
+}
+
+/* El puesto: grande y muy tenue, arriba a la derecha. stable lo escribe con la letra del texto (no
+   con los números scoreentry: su "1" tiene base y es angosto). Medido (2026-12-01, osu! y taiko):
+   números de ~20.5 de alto, de 9 a 29.5 debajo de la línea de arriba, terminando en x ≈ 123, y
+   apenas +20 de brillo sobre el fondo (≈ 0.11 de opacidad). */
+.puesto-stable {
+  right: calc(19 * var(--u));
+  top: calc(9.6 * var(--u));
+  font-size: calc(29 * var(--u));
+  font-weight: 400;
+  opacity: 0.11;
+}
+
+/* Fotos de los jugadores (ajuste fotosEnStable), como en el multijugador de stable. Medidas de
+   danser-go (ShowAvatars): un cuadro de 52 × 52 a la izquierda, centrado en la entrada; todo lo
+   demás se corre 52 a la derecha y el fondo se alarga 52 hacia la izquierda (se ve más de la
+   imagen del skin, que va pegada a la derecha). La foto, con la opacidad de la entrada. */
+.foto-stable {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: calc((32.2 - 26) * var(--u));
+  width: calc(52 * var(--u));
+  height: calc(52 * var(--u));
+  object-fit: cover;
+}
+
+.con-fotos .foto-stable {
+  display: block;
+}
+
+.con-fotos .entrada-stable {
+  width: calc((143.1 + 52) * var(--u));
+}
+
+.con-fotos .nombre-stable {
+  left: calc((3 + 52) * var(--u));
+}
+
+.con-fotos .puntaje-stable {
+  left: calc((3.2 + 52) * var(--u));
+}
+
+/* Con los números scoreentry: imágenes alineadas arriba, cada una con su alto (en marcador-stable.js). */
+.con-imagenes {
+  align-items: flex-start;
+}
+
+.con-imagenes img {
+  display: block;
+}
+
+/* stable tiñe los números del combo: blanco × (0.6, 0.98, 1) = cian (filtro en index.html). */
+.combo-stable.con-imagenes img {
+  filter: url(#tinte-combo-stable);
+}

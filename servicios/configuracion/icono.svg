@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 240 240">
+  <!-- El icono de GhostBoard: fantasma con corona, paleta "Vino y crema" (ver los borradores del logo, fuera del repositorio).
+       Si cambia, volver a armar icono.ico: node herramientas/icono.mjs -->
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a1624"/>
+      <stop offset="1" stop-color="#33070e"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#fondo)"/>
+  <g transform="translate(128 152) scale(0.8) translate(-128 -130)">
+    <path fill="#fff1dc" d="M60 118 A68 68 0 0 1 196 118 V200 Q184.67 222 173.33 200 Q162 178 150.67 200 Q139.33 222 128 200 Q116.67 178 105.33 200 Q94 222 82.67 200 Q71.33 178 60 200 Z"/>
+  </g>
+  <ellipse cx="111" cy="138" rx="8.5" ry="11" fill="#33070e"/>
+  <ellipse cx="145" cy="138" rx="8.5" ry="11" fill="#33070e"/>
+  <path transform="rotate(-10 128 80)" d="M94 88 L98 48 L116 66 L128 40 L140 66 L158 48 L162 88 Z" fill="#ffb83f" stroke="#ffb83f" stroke-width="8" stroke-linejoin="round"/>
+</svg>
