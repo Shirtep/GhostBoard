@@ -91,6 +91,8 @@ h1 span { color: var(--suave); font-weight: 600; font-size: .55em; letter-spacin
 .boton:hover { transform: translateY(-2px); }
 .boton.principal { background: var(--crema); color: var(--vino-oscuro); box-shadow: 0 8px 24px rgba(255, 241, 220, .15); }
 .boton.kofi { background: var(--kofi); color: #fff; }
+.boton.secundario { background: transparent; color: var(--crema); border: 2px solid var(--crema); padding: 12px 24px; }
+.explica { max-width: 620px; margin: 0 auto 6px; color: var(--suave); font-size: 15px; }
 .datos { color: var(--suave); font-size: 14px; }
 
 .captura { margin: 36px 0 0; }

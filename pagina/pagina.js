@@ -1,5 +1,5 @@
-// La página de GhostBoard: el idioma (el elegido, el de ?lang= o el del navegador) y el botón de
-// descarga, que apunta directo al instalador de la última versión si GitHub responde.
+// La página de GhostBoard: el idioma (el elegido, el de ?lang= o el del navegador) y los botones de
+// descarga, que apuntan directo al instalador y al zip portable de la última versión si GitHub responde.
 (() => {
   const TEXTOS = window.TEXTOS_PAGINA;
   const IDIOMAS = Object.keys(TEXTOS);
@@ -35,15 +35,18 @@
   });
   ponerIdioma(idiomaInicial());
 
-  // La última versión: el botón baja el instalador directamente. Si GitHub no responde, queda la
-  // página de la última versión (el enlace que ya trae el HTML).
+  // La última versión: los botones bajan el instalador y el zip directamente. Si GitHub no responde,
+  // queda la página de la última versión (el enlace que ya trae el HTML).
   fetch('https://api.github.com/repos/Shirtep/GhostBoard/releases/latest')
     .then((respuesta) => (respuesta.ok ? respuesta.json() : null))
     .then((ultima) => {
-      const instalador = ultima?.assets?.find((a) => a.name.endsWith('-setup.exe'));
+      const archivo = (final) => ultima?.assets?.find((a) => a.name.endsWith(final))?.browser_download_url;
+      const portable = archivo('-portable.zip');
+      if (portable) document.getElementById('portable').href = portable;
+      const instalador = archivo('-setup.exe');
       if (!instalador) return;
       version = ultima.tag_name;
-      document.getElementById('descargar').href = instalador.browser_download_url;
+      document.getElementById('descargar').href = instalador;
       ponerIdioma(selector.value);
     })
     .catch(() => {});
