@@ -19,6 +19,8 @@ herramientas/stable/
 # --- Compilados y temporales ---
 # El instalador y el zip traídos de la laptop para subirlos a una versión de GitHub.
 publicar/
+# La página armada para verla en la computadora (node herramientas/pagina.mjs _pagina).
+_pagina/
 bin/
 obj/
 __pycache__/

@@ -1,0 +1,44 @@
+# Publica la página de GhostBoard (pagina/) en GitHub Pages: https://shirtep.github.io/GhostBoard/
+# Corre cuando cambia algo de lo que usa la página (o a mano, desde la pestaña Actions).
+name: Página
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pagina/**'
+      - 'herramientas/pagina.mjs'
+      - 'servicios/configuracion/icono.svg'
+      - 'docs/imagenes/**'
+      - 'overlays/marcador-fantasma/fuentes/**'
+      - '.github/workflows/pagina.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pagina
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Armar la página
+        run: node herramientas/pagina.mjs _pagina
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _pagina
+      - id: publicacion
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-t="titulo">GhostBoard for osu!: a live ghost leaderboard</title>
+  <meta name="description" content="A live ghost leaderboard for osu!stable and osu!lazer: race your earlier plays and the map's top players, note by note. Free and open source, for Windows.">
+  <meta property="og:title" content="GhostBoard for osu!">
+  <meta property="og:description" content="Race your past self, live: a ghost leaderboard for osu!stable and osu!lazer.">
+  <meta property="og:image" content="https://shirtep.github.io/GhostBoard/marcador-osu.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <!-- Armada por herramientas/pagina.mjs (copia el icono, la captura y la letra); la publica
+       .github/workflows/pagina.yml. Los textos de cada idioma: textos.js. -->
+  <header class="barra">
+    <a class="marca" href="#"><img src="icono.svg" alt="" width="32" height="32"> GhostBoard</a>
+    <nav>
+      <a href="https://github.com/Shirtep/GhostBoard" data-t="codigo">Source code</a>
+      <label class="idioma">
+        <span class="oculto" data-t="idioma">Language</span>
+        <select id="idioma">
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="zh">简体中文</option>
+          <option value="es">Español</option>
+        </select>
+      </label>
+    </nav>
+  </header>
+
+  <main>
+    <section class="portada">
+      <img class="icono" src="icono.svg" alt="GhostBoard icon" width="112" height="112">
+      <h1>GhostBoard <span>for osu!</span></h1>
+      <p class="lema" data-t="lema">Race your past self, live.</p>
+      <p class="sublema" data-t="sublema">A ghost leaderboard for osu!: while you play, it shows how you're doing against your earlier plays and the map's top players, note by note.</p>
+      <div class="botones">
+        <a id="descargar" class="boton principal" href="https://github.com/Shirtep/GhostBoard/releases/latest" data-t="descargar">Download for Windows</a>
+        <a class="boton kofi" href="https://ko-fi.com/shirtep" data-t="kofi">Support on Ko-fi</a>
+      </div>
+      <p class="datos" data-t="datos">Free and open source · Windows 10 / 11 · osu!stable and osu!lazer · all four modes</p>
+      <figure class="captura">
+        <img src="marcador-osu.jpg" alt="GhostBoard over a replay in osu!lazer" width="1920" height="1079">
+        <figcaption data-t="pieCaptura">Watching mrekk's replay in osu!lazer: the orange row is him, live; the others are the map's top plays at the same note.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 data-t="funciones">What it does</h2>
+      <div class="tarjetas">
+        <article><span class="emoji">👻</span><h3 data-t="f1t">Your own ghosts</h3><p data-t="f1d">Your local scores in lazer, your replays in stable, and every play GhostBoard records.</p></article>
+        <article><span class="emoji">🏆</span><h3 data-t="f2t">The map's top players</h3><p data-t="f2d">Optional: downloads the best replays of the map so you can race them. Needs a free osu! API key.</p></article>
+        <article><span class="emoji">🎯</span><h3 data-t="f3t">A fair race</h3><p data-t="f3d">Each ghost is replayed note by note: you see where it was at the same moment, and at the end it shows the same score as the game.</p></article>
+        <article><span class="emoji">🖥️</span><h3 data-t="f4t">Over the game</h3><p data-t="f4d">In lazer's style and your skin's layout, or in stable's style. Fullscreen, windowed or borderless.</p></article>
+        <article><span class="emoji">🎥</span><h3 data-t="f5t">Made for streaming</h3><p data-t="f5d">An OBS browser source with a real transparent background, or a window for capture.</p></article>
+        <article><span class="emoji">🎬</span><h3 data-t="f6t">Replays and multiplayer</h3><p data-t="f6d">Works while you watch replays, and steps aside in multiplayer, where the game has its own leaderboard.</p></article>
+      </div>
+    </section>
+
+    <section class="seguro">
+      <h2 data-t="seguroTitulo">It never touches the game</h2>
+      <p data-t="seguroTexto">GhostBoard doesn't modify, inject into or write to osu!, and never sends keys or clicks. You play with the official client, so your scores submit as usual. Live data comes from tosu, a widely used program for stream overlays that reads the game without changing it.</p>
+    </section>
+
+    <section>
+      <h2 data-t="empezar">Get started</h2>
+      <ol class="pasos">
+        <li data-t="paso1">Download the installer (or the portable zip) and open it.</li>
+        <li data-t="paso2">The first time, GhostBoard downloads tosu and two packages from ppy that it can't include.</li>
+        <li data-t="paso3">Open osu! and play. GhostBoard detects stable or lazer on its own.</li>
+      </ol>
+      <p class="aviso" data-t="avisoWindows">Windows may say “Windows protected your PC”, because GhostBoard isn't code-signed yet. Click “More info”, then “Run anyway”.</p>
+    </section>
+
+    <section>
+      <h2 data-t="preguntas">Questions</h2>
+      <details><summary data-t="p1q">Can I get banned for using it?</summary><p data-t="p1a">GhostBoard only reads: it never modifies the game, injects into it or plays for you, and many streamers use tosu for their overlays. Still, it's a third-party tool: use it at your own discretion.</p></details>
+      <details><summary data-t="p2q">Does it work in fullscreen?</summary><p data-t="p2a">Tested on Windows 11 in fullscreen, windowed and borderless. If it doesn't show up over the game, try borderless; on stream, the OBS browser source always works.</p></details>
+      <details><summary data-t="p3q">Is there a Linux version?</summary><p data-t="p3a">Yes, as experimental source code for people comfortable setting it up by hand. See the repository.</p></details>
+      <details><summary data-t="p4q">Where are my plays stored?</summary><p data-t="p4a">On your computer, in %LOCALAPPDATA%\GhostBoard. Updating or uninstalling doesn't delete them.</p></details>
+    </section>
+
+    <section id="privacy" class="politica">
+      <h2 data-t="privacidad">Privacy policy</h2>
+      <p data-t="privIntro">GhostBoard has no accounts or analytics, and it collects no data about you. Your plays and settings stay on your computer. It connects to:</p>
+      <ul>
+        <li data-t="priv1">tosu, on your own computer (tosu checks GitHub for its own updates);</li>
+        <li data-t="priv2">GitHub, to download tosu and to check for new GhostBoard versions (at most every 12 hours; you can turn it off);</li>
+        <li data-t="priv3">nuget.org, the first time, to download two packages published by ppy;</li>
+        <li data-t="priv4">a.ppy.sh, for the players' profile pictures;</li>
+        <li data-t="priv5">osu.ppy.sh, only if you turn on the online ranking, with your own API key, which is stored only on your computer.</li>
+      </ul>
+      <p><span data-t="privTerceros">Those services have their own privacy policies:</span>
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> ·
+        <a href="https://privacy.microsoft.com/privacystatement">nuget.org (Microsoft)</a> ·
+        <a href="https://osu.ppy.sh/legal/Privacy">osu! (ppy)</a></p>
+    </section>
+
+    <section id="code-signing" class="politica">
+      <h2 data-t="firma">Code signing policy</h2>
+      <p data-t="firmaEstado">GhostBoard's releases are not code-signed yet. We plan to apply for SignPath Foundation's free code signing for open source projects.</p>
+      <p><span data-t="firmaRoles">Team roles (committers, reviewers and approvers):</span>
+        <a href="https://github.com/Shirtep">Shirtep</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="https://github.com/Shirtep/GhostBoard" data-t="codigo">Source code</a> ·
+      <a href="https://github.com/Shirtep/GhostBoard/blob/main/LICENSE" data-t="licencia">MIT license</a> ·
+      <a href="#privacy" data-t="privacidad">Privacy policy</a> ·
+      <a href="#code-signing" data-t="firma">Code signing policy</a> ·
+      <a href="https://ko-fi.com/shirtep">Ko-fi</a>
+    </p>
+    <p class="chico" data-t="pieOficial">GhostBoard is a fan-made project, not affiliated with or endorsed by ppy. “osu!” is a trademark of ppy Pty Ltd.</p>
+  </footer>
+
+  <script src="textos.js"></script>
+  <script src="pagina.js"></script>
+</body>
+</html>
